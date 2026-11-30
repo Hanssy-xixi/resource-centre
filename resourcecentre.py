@@ -1,3 +1,5 @@
+# Member discount: 10% discount applies for registered members
+
 # ============================================================
 # Resource Centre System
 # ============================================================
