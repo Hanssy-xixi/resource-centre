@@ -164,6 +164,10 @@ def run_system():
 
     print("Good bye.")
 
+def tag_unused():
+    """Dead code, never called"""
+    print("This function is never used")
+
 
 # start program
 run_system()
