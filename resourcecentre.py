@@ -10,6 +10,19 @@
 AVAILABLE = "Yes"
 LOANED = "No"
 
+MENU_MIN = 0
+MENU_MAX = 4
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+
+
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
+
+
 # Data storage: rename from c / l to meaningful names
 camera_list = [
     ["C001", "Nikon COOLPIX L32", AVAILABLE, ""],
@@ -26,7 +39,7 @@ laptop_list = [
 def show_menu():
     """Display menu and get user menu choice"""
     user_choice = -1
-    while not 0 <= user_choice <= 4:
+    while not MENU_MIN <= user_choice <= MENU_MAX:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
         print("1. Add item")
@@ -34,11 +47,11 @@ def show_menu():
         print("3. Loan item")
         print("4. Return item")
         print("0. Quit")
-        user_input = input("Enter your choice >")
+        menu_input = input("Enter your choice >")
         # simple input safe check
-        if user_input.isdigit():
-            user_choice = int(user_input)
-        if not 0 <= user_choice <= 4:
+        if menu_input.isdigit():
+            user_choice = int(menu_input)
+        if not MENU_MIN <= user_choice <= MENU_MAX:
             print("Invalid choice, please enter again.\n")
     return user_choice
 
@@ -94,59 +107,47 @@ def run_system():
     user_choice = show_menu()
     while user_choice != 0:
         if user_choice == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
+            print_header("Add an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
             type_option = int(input("Enter option to select item type >"))
-            if type_option == 1:
+            if type_option == TYPE_CAMERA:
                 add_item(camera_list, "Digital camera")
-            elif type_option == 2:
+            elif type_option == TYPE_LAPTOP:
                 add_item(laptop_list, "Laptop")
             else:
                 print("Invalid item type.")
 
         elif user_choice == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
+            print_header("Display available items")
             print("-- Cameras --")
             display_available_items(camera_list)
             print("-- Laptops --")
             display_available_items(laptop_list)
 
         elif user_choice == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
+            print_header("Loan an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
             type_option = int(input("Enter option to select item type >"))
-            if type_option == 1:
+            if type_option == TYPE_CAMERA:
                 loan_item(camera_list, "Camera")
-            elif type_option == 2:
+            elif type_option == TYPE_LAPTOP:
                 loan_item(laptop_list, "Laptop")
             else:
                 print("Invalid item type.")
 
         elif user_choice == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
+            print_header("Return an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
             type_option = int(input("Enter option to select item type >"))
-            if type_option == 1:
+            if type_option == TYPE_CAMERA:
                 return_item(camera_list, "Camera")
-            elif type_option == 2:
+            elif type_option == TYPE_LAPTOP:
                 return_item(laptop_list, "Laptop")
             else:
                 print("Invalid item type.")
