@@ -40,10 +40,10 @@ def show_menu():
         print("3. Loan item")
         print("4. Return item")
         print("0. Quit")
-        user_input = input("Enter your choice >")
+        menu_input = input("Enter your choice >")
         # simple input safe check
-        if user_input.isdigit():
-            user_choice = int(user_input)
+        if menu_input.isdigit():
+            user_choice = int(menu_input)
         if not 0 <= user_choice <= 4:
             print("Invalid choice, please enter again.\n")
     return user_choice
