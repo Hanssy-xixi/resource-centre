@@ -10,6 +10,12 @@
 AVAILABLE = "Yes"
 LOANED = "No"
 
+MENU_MIN = 0
+MENU_MAX = 4
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+
+
 # Data storage: rename from c / l to meaningful names
 camera_list = [
     ["C001", "Nikon COOLPIX L32", AVAILABLE, ""],
